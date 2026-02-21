@@ -1,51 +1,70 @@
-# Astro on Netlify Platform Starter
+# Eclipse: Between Two Worlds
 
-[Live Demo](https://astro-platform-starter.netlify.app/)
+Long-form cooperative romantic multiplayer web game for exactly two players.
 
-A modern starter based on Astro.js, Tailwind, daisyUI, and [Netlify Core Primitives](https://docs.netlify.com/core/overview/#develop) (Edge Functions, Image CDN, Blob Store).
+## Stack
+- Next.js App Router + TypeScript
+- TailwindCSS
+- Supabase Postgres + Realtime (Presence/Broadcast)
+- WebRTC audio (in-room voice)
 
-## Astro Commands
+## Setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure env:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Run SQL migration in Supabase SQL editor:
+   - `supabase/migrations/001_eclipse_schema.sql`
+4. Start app:
+   ```bash
+   npm run dev
+   ```
 
-All commands are run from the root of the project, from a terminal:
+## Architecture (short)
+- Supabase DB is authoritative source of truth (`mission_progress.state_json` snapshot + normalized tables).
+- Realtime Presence tracks online participants and pauses gameplay if one disconnects.
+- Broadcast handles handshake and lightweight room events.
+- Client reducer-style progression runs deterministic transitions and persists each transition.
+- Epoch-based lock timer uses `rooms.day_unlock_at` and client-side remaining time calc.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Multiplayer flow
+- Host creates 6-char room code.
+- Joiner joins by code.
+- Third player gets blocked (`Room Full`).
+- Participant identity stored in `localStorage.participantId`.
+- Reconnect flow restores latest snapshot from `mission_progress`.
 
-## Deploying to Netlify
+## Day lock + dev mode
+- Production: next day unlock after 24h.
+- Accelerated Dev Mode (host-only): 60s lock.
+- Force Continue button available only when Dev Mode is ON.
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/astro-platform-starter)
+## Voice
+- Audio-only WebRTC panel auto-initializes when 2 players are present.
+- Mute/unmute supported.
+- If voice fails, gameplay still continues.
 
-## Developing Locally
+## Mission content
+- `lib/game/missionCatalog.ts` defines 35 missions (7/day x 5 days).
+- Each mission includes completion/failure/timeout/retry/fallback definitions.
 
-| Prerequisites             |
-| :------------------------ |
-| [Node.js](https://nodejs.org/) v18.14+. |
-| (optional) [nvm](https://github.com/nvm-sh/nvm) for Node version management. |
+## Test checklist
+- Two phones on different networks:
+  - Create room, join by code.
+  - Verify both see same mission/day.
+- Disconnect/reconnect within 120s:
+  - Reload one device and confirm snapshot restoration.
+- Third user rejection:
+  - Attempt join from third browser and confirm `Room Full`.
+- Dev accelerated full run:
+  - Host enables Dev Mode, uses ready flow through all days.
+- Persistence:
+  - Refresh both players and validate day/mission remains aligned.
 
-1. Clone this repository, then run `npm install` in its root directory.
-
-2. For the starter to have full functionality locally (e.g. edge functions, blob store), please ensure you have an up-to-date version of Netlify CLI. Run:
-
-```
-npm install netlify-cli@latest -g
-```
-
-3. Link your local repository to the deployed Netlify site. This will ensure you're using the same runtime version for both local development and your deployed site.
-
-```
-netlify link
-```
-
-4. Then, run the Astro.js development server via Netlify CLI:
-
-```
-netlify dev
-```
-
-If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
+## Deploy
+Deploy on Vercel or Netlify with env vars configured; connect Supabase project used in migration.
