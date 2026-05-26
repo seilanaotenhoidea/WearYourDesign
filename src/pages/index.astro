@@ -1,21 +1,85 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContextAlert from '../components/ContextAlert.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const pages = [
+    ['Landing Page', 'Cinematic hero, editorial messaging, proof blocks, and clear conversion path.'],
+    ['Login, Create Account, Forgot Password', 'Calm, low-friction auth flow with trust-forward language and security reassurance.'],
+    ['Main Dashboard', 'Top-level clarity: next session, today timeline, continuity reminders, and quick notes.'],
+    ['Patients', 'Breathable patient index with filters, status chips, and relationship-first metadata.'],
+    ['Patient Profile', 'Timeline-led profile with history, notes, attachments, emotional tags, and continuity insights.'],
+    ['Session Workspace', 'Distraction-free writing surface with context rail and subtle AI assistance.'],
+    ['Calendar', 'Week/day focus with soft conflict handling and prep snippets per appointment.'],
+    ['Notes System', 'Unified notes architecture: session notes, private drafts, templates, and version history.'],
+    ['Search + Notifications', 'Command-style search and digest-like notifications designed to reduce interruption.'],
+    ['AI Assistant Area', 'Assistive panel for summaries, continuity suggestions, and pattern recognition—always therapist-controlled.'],
+    ['Settings + Billing', 'Simple account, team, privacy, and subscription management with elegant structure.'],
+    ['Empty States + Onboarding', 'Supportive guidance that educates calmly without pressure.'],
+    ['Responsive + Mobile Future', 'Desktop-first system that scales into iOS and Android with clear component parity.']
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <ContextAlert class="mb-4" />
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="text-lg mb-10" />
-    <p class="mb-8">
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg btn-primary sm:btn-wide">Read the Docs</a>
-    </p>
+<Layout title="Serein — The modern therapy workspace">
+    <section class="glass-card p-10 sm:p-16">
+        <p class="text-xs tracking-[0.22em] text-[#6B7280]">SEREIN · PRODUCT DIRECTION</p>
+        <h1 class="mt-4 text-5xl leading-tight sm:text-7xl">The modern therapy workspace.</h1>
+        <p class="mt-6 max-w-3xl text-lg text-[#4B5563] sm:text-xl">
+            A premium emotional operating system for therapists—designed for <em>clarity</em>, <em>focus</em>, and calm continuity between sessions.
+        </p>
+    </section>
+
+    <section class="mt-10 grid gap-6 sm:grid-cols-2">
+        <article class="glass-card p-8">
+            <h2 class="section-title">Brand & Feel</h2>
+            <p class="muted mt-3">Quiet luxury, editorial spacing, human warmth, and startup precision—never hospital admin UI.</p>
+            <ul class="muted mt-5 space-y-2 text-sm">
+                <li>• Emotional warmth + Silicon Valley polish</li>
+                <li>• Spacious cards, rounded geometry, soft depth</li>
+                <li>• Calm information density with intentional hierarchy</li>
+            </ul>
+        </article>
+        <article class="glass-card p-8">
+            <h2 class="section-title">Core Visual System</h2>
+            <p class="muted mt-3">Color is restrained and supportive, with neutral dominance and subtle accent confidence.</p>
+            <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
+                <div class="rounded-2xl bg-[#F7F6F3] p-3">Warm White<br/>#F7F6F3</div>
+                <div class="rounded-2xl bg-[#121212] p-3 text-white">Soft Black<br/>#121212</div>
+                <div class="rounded-2xl bg-[#7C8C7A] p-3 text-white">Deep Sage<br/>#7C8C7A</div>
+                <div class="rounded-2xl bg-[#6E7C91] p-3 text-white">Dusty Blue<br/>#6E7C91</div>
+            </div>
+        </article>
+    </section>
+
+    <section class="mt-10 glass-card p-8 sm:p-12" id="dashboard">
+        <h2 class="section-title">Complete Product Ecosystem</h2>
+        <p class="muted mt-3 max-w-3xl">Desktop-first platform architecture with top navigation, low cognitive load, and continuity-centric workflows.</p>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            {pages.map(([name, desc]) => (
+                <article class="rounded-2xl border border-[#ECE9E2] bg-white p-5">
+                    <h3 class="text-base font-semibold">{name}</h3>
+                    <p class="muted mt-2 text-sm">{desc}</p>
+                </article>
+            ))}
+        </div>
+    </section>
+
+    <section class="mt-10 grid gap-6 lg:grid-cols-3" id="session-workspace">
+        <article class="glass-card p-8 lg:col-span-2">
+            <h2 class="section-title">Session Workspace (Emotional Core)</h2>
+            <p class="muted mt-3">A focused writing canvas inspired by Notion clarity + Apple calm, with minimal chrome and maximal therapeutic context.</p>
+            <ul class="muted mt-5 grid gap-2 text-sm sm:grid-cols-2">
+                <li>• Full-width writing environment</li>
+                <li>• Patient timeline quick rail</li>
+                <li>• Emotional tags + continuity markers</li>
+                <li>• AI summary and follow-up suggestions</li>
+                <li>• Attachment and reference snippets</li>
+                <li>• Version-safe note edits</li>
+            </ul>
+        </article>
+        <article class="glass-card p-8">
+            <h3 class="text-xl font-semibold">Motion Direction</h3>
+            <p class="muted mt-3 text-sm">Transitions use quiet fades, subtle elevation changes, and gentle panel choreography (180–260ms).</p>
+            <h3 class="mt-6 text-xl font-semibold">AI Principle</h3>
+            <p class="muted mt-3 text-sm">Assistive, not performative. Suggestions appear contextually and never auto-commit clinical decisions.</p>
+        </article>
+    </section>
 </Layout>
