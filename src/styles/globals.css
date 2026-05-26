@@ -3,48 +3,47 @@
 @tailwind utilities;
 
 @layer base {
-    h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+    html {
+        scroll-behavior: smooth;
     }
 
-    h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: 'Syne', Inter, sans-serif;
+        letter-spacing: -0.02em;
+    }
+
+    p,
+    li,
+    a,
+    button,
+    input,
+    textarea {
+        font-family: Inter, sans-serif;
+    }
+
+    em {
+        font-family: 'Quattrocento', serif;
+        font-style: italic;
     }
 
     a {
-        @apply underline transition hover:opacity-80;
-    }
-
-    pre {
-        @apply p-6 overflow-x-auto rounded-lg;
-    }
-
-    :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-[#1f1f1f] text-[#F67280];
-        font-size: 0.9em;
+        @apply transition;
     }
 }
 
 @layer components {
-    .markdown > h1,
-    .markdown > h2 {
-        @apply mt-12 mb-6;
+    .glass-card {
+        @apply rounded-3xl border border-[#E8E5DF] bg-white/85 shadow-[0_8px_30px_rgba(18,18,18,0.04)] backdrop-blur-md;
     }
 
-    .markdown > p,
-    .markdown > pre {
-        @apply my-6;
+    .section-title {
+        @apply text-2xl font-semibold sm:text-3xl;
     }
 
-    .markdown > :first-child {
-        @apply mt-0;
-    }
-
-    .markdown > :last-child {
-        @apply mb-0;
-    }
-
-    .btn:disabled {
-        @apply text-neutral-400 bg-neutral-700;
+    .muted {
+        @apply text-[#6B7280];
     }
 }
